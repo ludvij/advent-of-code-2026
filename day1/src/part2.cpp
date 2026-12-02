@@ -46,7 +46,7 @@ u64 do_program(const char* path)
             std::views::drop_while([](auto& f) { return f.freq == 0; }) |
             std::views::take(3) |
             std::views::transform(&frequency::number),
-        1UL,
+        uint64_t{1},
         std::multiplies<>{}
     );
 }

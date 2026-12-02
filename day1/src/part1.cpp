@@ -45,7 +45,7 @@ u64 do_program(const char* path)
         freqs |
             std::views::take(3) |
             std::views::transform(&frequency::number),
-        1UL,
+        uint64_t{1},
         std::multiplies<>{}
     );
 }

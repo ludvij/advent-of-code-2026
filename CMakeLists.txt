@@ -64,3 +64,8 @@ add_subdirectory(day1)
 
 set_target_properties(2026_01_01 PROPERTIES FOLDER "DAY01")
 set_target_properties(2026_01_02 PROPERTIES FOLDER "DAY01")
+
+add_subdirectory(day2)
+
+set_target_properties(2026_02_01 PROPERTIES FOLDER "DAY02")
+set_target_properties(2026_02_02 PROPERTIES FOLDER "DAY02")
