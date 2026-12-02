@@ -3,6 +3,7 @@
 // day            : 1
 // part           : 2
 
+#include <functional>
 #include <ludutils/lud_assert.hpp>
 #include <ludutils/lud_misc.hpp>
 #include <ludutils/lud_parse.hpp>
@@ -18,14 +19,6 @@ struct frequency
 {
     u16 number;
     u32 freq;
-};
-
-struct frequency_comparator
-{
-    bool operator()(const frequency& lhs, const frequency& rhs) const
-    {
-        return lhs.freq < rhs.freq;
-    }
 };
 
 u64 do_program(const char* path)
@@ -46,16 +39,15 @@ u64 do_program(const char* path)
 
         freqs[number].freq++;
     }
-    std::ranges::sort(freqs, frequency_comparator());
+    std::ranges::sort(freqs, std::less<>{}, &frequency::freq);
 
     return std::ranges::fold_left(
         freqs |
             std::views::drop_while([](auto& f) { return f.freq == 0; }) |
-            std::views::take(3),
+            std::views::take(3) |
+            std::views::transform(&frequency::number),
         1UL,
-        [](unsigned long res, const frequency& f) {
-            return res * f.number;
-        }
+        std::multiplies<>{}
     );
 }
 
