@@ -15,9 +15,9 @@
 
 u64 do_program(const char* path)
 {
-    constexpr std::string_view SEQUENCE = "roygbv";
+    constexpr static std::string_view SEQUENCE = "roygbv";
 
-    constexpr auto INDICES = [&]() {
+    constexpr static auto INDICES = [&]() constexpr {
         std::array<size_t, 127> res{};
         for (size_t i = 0; i < SEQUENCE.size(); i++)
         {
@@ -37,7 +37,7 @@ u64 do_program(const char* path)
          {1, 2, 3, 4, 5, 6}}
     };
     const auto file = Lud::Slurp(path);
-    const auto line = Lud::Strip(file);
+    const auto line = Lud::StripView(file);
 
     for (char c : line)
     {

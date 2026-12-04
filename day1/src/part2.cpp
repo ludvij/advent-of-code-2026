@@ -33,7 +33,7 @@ u64 do_program(const char* path)
         freqs[i] = {.number = i, .freq = 0};
     }
 
-    for (const auto& line : Lud::Split(file, '\n'))
+    for (const auto& line : Lud::SplitView(file, '\n'))
     {
         auto number = *Lud::is_num<u16>(line);
 
